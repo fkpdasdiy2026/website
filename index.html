@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FKPDAS DIY</title>
+<meta name="description" content="Situs profil Forum Koordinasi Pengelolaan Daerah Aliran Sungai (FKPDAS) Daerah Istimewa Yogyakarta dengan foto dan video kegiatan 2026: Koordinasi Program, FGD, Penghargaan Wana Lestari, Aksi Bersih Sungai Gajah Wong, Seminar Nasional Forum DAS DIY. Judul raksasa, panel formulir hijau limau, daftar sungai, footer gelap, latar krem.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&display=swap">
+<link rel="icon" href="logo.png" type="image/png">
+<style>
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: sage header + giant headline + wide image, lime contact-form panel, big-type accordion list, lime list section, outlined quote boxes, dark footer. */
+:root{
+  --sage:#D0D9CD; --cream:#E9EEDD; --lime:#CDEF7F; --ink:#11200C; --green:#21AA51; --white:#FEFFFB; --muted:#3b4a35;
+  --display:"Alfabet","Archivo",Helvetica,"Helvetica Neue",Arial,sans-serif;
+  --body:Helvetica,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:400 1.125rem/1.35 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:800;font-stretch:108%;letter-spacing:-.045em;line-height:.94;margin:0}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.wrap{max-width:92rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px),2vw);padding-right:max(16px,env(safe-area-inset-right,0px),2vw)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sage)}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sage)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-block:1.2rem}
+.brand{display:inline-flex;flex-direction:column;align-items:center;justify-self:start;gap:.35rem;text-decoration:none;font:800 1.15rem/1 var(--display);letter-spacing:-.03em;text-align:center}
+.brand img{height:3.6rem;width:auto;flex:none}
+.brand span{display:block;width:100%;text-align:center}
+footer .brand img{background:var(--cream);padding:.35rem;border-radius:.4rem;height:4.6rem}
+footer .brand span{font-size:.95rem;letter-spacing:.04em}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none}.nav ul a:hover{text-decoration:underline}
+.pill{display:inline-block;background:var(--ink);color:var(--cream);border-radius:3rem;padding:1rem 2.2rem;font:500 1.05rem var(--body);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer}
+.nav .pill{justify-self:end}
+.hero{background:var(--sage);padding-block:2rem 3rem}
+.hero .top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.hero h1{font-size:clamp(3.4rem,13vw,10.5rem);line-height:.88}
+.hero .side{max-width:22rem;font-size:1.05rem;padding-bottom:1rem}
+.hero .img{margin-top:2.5rem;aspect-ratio:2/1;overflow:hidden;position:relative;background:var(--cream)}
+.hero .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.cap{position:absolute;right:1rem;bottom:.8rem;font-size:.8rem;background:var(--cream);padding:.2rem .6rem}
+.call{background:var(--sage);padding-block:2rem 4rem}
+.call .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;align-items:start}
+.call .wrap>*{min-width:0}
+.call h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+.call p.t{margin-top:2rem;max-width:26rem}
+form.lime{background:var(--lime);padding:2.2rem 2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 2.4rem}
+form.lime label{display:block;font-size:1.05rem}
+form.lime input,form.lime select{display:block;width:100%;margin-top:.5rem;padding:.7rem 0;background:transparent;border:0;border-bottom:1px solid var(--ink);font:inherit;color:var(--ink);border-radius:0;appearance:none}
+form.lime .full{grid-column:1/-1}
+form.lime .act{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+#fmsg{font-size:.95rem}
+#fmsg a{text-decoration:underline;font-weight:700}
+.list{background:var(--cream);padding-block:5rem 3rem}
+.list details{border-bottom:1px solid var(--ink)}
+.list details:last-of-type{border-bottom:0}
+.list summary{list-style:none;cursor:pointer;font:800 clamp(2.2rem,5.4vw,4.4rem)/1.05 var(--display);font-stretch:108%;letter-spacing:-.045em;padding-block:.9rem .7rem}
+.list summary::-webkit-details-marker{display:none}
+.list summary:hover{color:var(--green)}
+.list .body{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-bottom:1.6rem}
+.list .body p{max-width:34rem}
+.list .body .n{font-size:.95rem;color:var(--muted)}
+.thumbs{display:flex;justify-content:space-between;gap:1rem;margin-top:5rem}
+.thumbs .r{display:flex;gap:1.6rem}
+.thumb{width:clamp(4.5rem,10vw,9rem);aspect-ratio:1;position:relative;overflow:hidden}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.why{background:var(--lime);padding-block:1.2rem 6rem}
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;min-height:26rem}
+.why .wrap>*{min-width:0}
+.why h2{font-size:clamp(2.6rem,6vw,4.6rem);align-self:start}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+.why li{display:grid;grid-template-columns:1.6rem 1fr;align-items:baseline}
+.why li::before{content:"";width:.5rem;height:2px;background:var(--ink);align-self:center}
+.why li b{font:800 clamp(1.4rem,2.6vw,2rem)/1.1 var(--display);letter-spacing:-.035em;display:block}
+.why li span{display:block;font-size:1rem;margin-top:.2rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.chips span{border:1px solid var(--ink);border-radius:3rem;padding:.3rem .9rem;font-size:.95rem}
+.q{background:var(--cream);padding-block:5rem 3rem}
+.q .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:2rem;align-items:stretch}
+.q .grid>*{min-width:0}
+.box{border:1px solid var(--ink);display:flex;flex-direction:column}
+.box img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--ink)}
+.box .in{padding:1.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.6rem;flex:1}
+.box p{font-size:1.1rem}
+.box b{font:700 1.1rem var(--body)}
+.box small{display:block;font-size:1.05rem}
+.q .pic{position:relative;overflow:hidden;aspect-ratio:1/1.05}
+.q .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+footer{background:var(--ink);color:var(--cream);padding-block:2.2rem 1.6rem}
+footer .row1{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2rem}
+footer .row1>*{min-width:0}
+footer h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+footer .soc{display:flex;gap:1.2rem}
+footer .soc a{display:inline-flex;align-items:center;gap:.75rem;text-decoration:none;align-self:flex-start}
+footer .soc a:hover span{text-decoration:underline}
+footer .soc svg{width:2.2rem;height:2.2rem;flex:none}
+footer .info p+p{margin-top:2.2rem}
+footer .info a{text-decoration:underline}
+footer .row2{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2rem;margin-top:9rem;align-items:end}
+footer .row2>*{min-width:0}
+footer .brand{color:var(--cream)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+footer .copy{margin-top:3rem;font-size:.95rem}
+@media (max-width:900px){
+  .nav .wrap{grid-template-columns:1fr;gap:.9rem}
+  .nav ul{gap:1.2rem;flex-wrap:wrap}
+  .nav .pill{justify-self:start}
+  .hero .top{flex-direction:column;align-items:flex-start}
+  .hero .img{aspect-ratio:4/3}
+  .call .wrap,.why .wrap,.list .body,footer .row1,footer .row2{grid-template-columns:1fr}
+  form.lime{grid-template-columns:1fr;padding:1.6rem}
+  footer .row2{margin-top:3rem}
+}
+@media (max-width:540px){.thumbs .r{gap:.6rem}.pill{padding:.8rem 1.4rem;font-size:.9rem}}
+.news{background:var(--cream);padding-block:5rem 4rem}
+.sec-h{font-size:clamp(2.6rem,6vw,4.6rem)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(21rem,100%),1fr));gap:2rem;margin-top:2.5rem;align-items:start}
+.cards3>*{min-width:0}
+.cards3 img{width:100%;height:auto;display:block}
+.news .meta{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin-top:1rem}
+.news h3{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:.4rem}
+.news article p:not(.meta){margin-top:.7rem}
+.news .det{font-size:.95rem;color:var(--muted)}
+.news .sub{font-size:clamp(1.8rem,4vw,2.8rem);margin-top:4rem}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:1.5rem;margin-top:1.8rem}
+.docs img{width:100%;height:auto;display:block}
+.vids{background:var(--sage);padding-block:5rem}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem;margin-top:2.5rem;align-items:start}
+.vgrid>*{min-width:0}
+.vgrid figure{margin:0}
+.vgrid video{width:100%;aspect-ratio:9/16;background:var(--ink);display:block;object-fit:cover}
+.vgrid figcaption{margin-top:.9rem;font-size:1rem}
+.vgrid figcaption b{display:block;font:700 1.15rem var(--body);margin-bottom:.2rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#atas" aria-label="FK-PDAS DIY, ke atas">
+      <img src="logo.png" alt="" width="54" height="70">
+      <span>FKPDAS DIY</span>
+    </a>
+    <nav aria-label="Menu utama"><ul>
+      <li><a href="#atas">Beranda</a></li>
+      <li><a href="#sungai">Sungai</a></li>
+      <li><a href="#kegiatan">Kegiatan</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#mengapa">Tentang</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul></nav>
+    <a class="pill" href="#gabung">Hubungi kami</a>
+  </div>
+</header>
+
+<main id="atas">
+<section class="hero">
+  <div class="wrap">
+    <div class="top">
+      <h1>Menjaga<br>Sungai<br>Yogyakarta</h1>
+      <p class="side">Forum Koordinasi Pengelolaan DAS adalah lembaga koordinatif lintas sektor menurut Perda DIY No. 11 Tahun 2016. Pemerintah, akademisi, pelaku usaha, komunitas, dan media bekerja bersama dari hulu ke hilir.</p>
+    </div>
+    <div class="img">
+      <img src="media/wana-hero.jpg" alt="Perwakilan Forum DAS DIY berfoto di panggung Penyerahan Penghargaan Wana Lestari 2026" width="1400" height="690">
+      <span class="cap">Penyerahan Penghargaan Wana Lestari 2026</span>
+    </div>
+  </div>
+</section>
+
+<section class="call" id="gabung">
+  <div class="wrap">
+    <div>
+      <h2>Hubungi<br>Forum</h2>
+      <p class="t">Ingin berkolaborasi, bergabung, atau menanyakan kegiatan DAS di wilayah Anda? Isi formulir ini dan sebutkan sungai yang Anda maksud.</p>
+    </div>
+    <form class="lime" id="f" novalidate>
+      <label for="fn">Nama depan *<input id="fn" type="text" autocomplete="given-name"></label>
+      <label for="ln">Nama belakang *<input id="ln" type="text" autocomplete="family-name"></label>
+      <label for="em">Email *<input id="em" type="email" autocomplete="email"></label>
+      <label for="ph">Telepon<input id="ph" type="tel" autocomplete="tel"></label>
+      <label for="ins">Instansi atau komunitas<input id="ins" type="text"></label>
+      <label for="sg">Sungai (DAS)
+        <select id="sg"><option>Pilih sungai</option><option>Progo</option><option>Opak</option><option>Oyo</option><option>Serang</option><option>Bribin</option><option>Lainnya</option></select>
+      </label>
+      <div class="full act"><button class="pill" type="submit">Kirim</button><span id="fmsg" role="status"></span></div>
+    </form>
+  </div>
+</section>
+
+<section class="list" id="sungai">
+  <div class="wrap">
+    <details open><summary>DAS Progo</summary><div class="body"><p>Salah satu DAS utama di DIY yang melintasi beberapa kabupaten. Pengelolaannya bergantung pada kerja sama hulu dan hilir.</p><p class="n">Isi dengan luas, kabupaten, dan program forum.</p></div></details>
+    <details><summary>DAS Opak</summary><div class="body"><p>DAS utama yang melintasi wilayah kabupaten dan kota dengan karakter yang berbeda-beda.</p><p class="n">Isi dengan data dan kegiatan DAS Opak.</p></div></details>
+    <details><summary>DAS Oyo</summary><div class="body"><p>Salah satu DAS utama DIY. Kawasannya berkaitan erat dengan kondisi lahan dan kebutuhan air masyarakat sekitar.</p><p class="n">Isi dengan data dan kegiatan DAS Oyo.</p></div></details>
+    <details><summary>DAS Serang</summary><div class="body"><p>DAS di bagian barat DIY yang dibahas dalam buku program FKPDAS DIY.</p><p class="n">Isi dengan data dan kegiatan DAS Serang.</p></div></details>
+    <details><summary>DAS Bribin</summary><div class="body"><p>Berada di Gunungkidul pada 54 desa di 10 kapanewon (kecamatan). Pengelolaannya dipengaruhi berbagai kebijakan pemanfaatan ruang.</p><p class="n">Sumber: booklet BP2TPDAS dan CIFOR.</p></div></details>
+    <div class="thumbs">
+      <div class="thumb"><img src="media/wana-hero.jpg" alt="" loading="lazy"></div>
+      <div class="r">
+        <div class="thumb"><img src="media/wana-selamat.jpg" alt="" loading="lazy"></div>
+        <div class="thumb"><img src="media/gajahwong.jpg" alt="" loading="lazy"></div>
+        <div class="thumb"><img src="media/seminar.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="kegiatan">
+  <div class="wrap">
+    <h2 class="sec-h">Kegiatan<br>2026</h2>
+    <div class="cards3">
+      <article>
+        <a href="media/koordinasi.jpg" target="_blank" rel="noopener"><img src="media/koordinasi.jpg" alt="Koordinasi Program: Inisiasi Forum Multipihak Sub DAS Gajah Wong IWRM" loading="lazy"></a>
+        <p class="meta">4 Juni 2026</p>
+        <h3>Koordinasi Program</h3>
+        <p>Inisiasi Forum Multipihak Sub DAS Gajah Wong IWRM (Integrated Water Resources Management).</p>
+      </article>
+      <article>
+        <a href="media/fgd.jpg" target="_blank" rel="noopener"><img src="media/fgd.jpg" alt="Focus Group Discussion tingkat pemangku kebijakan" loading="lazy"></a>
+        <p class="meta">2026</p>
+        <h3>FGD Tingkat Pemangku Kebijakan</h3>
+        <p>Focus Group Discussion bertema "Integrasi Hulu, Tengah, dan Hilir DAS DIY".</p>
+      </article>
+      <article>
+        <a href="media/wana-selamat.jpg" target="_blank" rel="noopener"><img src="media/wana-selamat.jpg" alt="Ucapan selamat atas Penghargaan Wana Lestari 2026" loading="lazy"></a>
+        <p class="meta">Penghargaan</p>
+        <h3>Wana Lestari 2026</h3>
+        <p>Forum DAS DIY meraih Terbaik 3 kategori Forum DAS. KTH Sari Bunga Giyanti meraih Terbaik 2 kategori Kelompok Pelaksana RHL.</p>
+      </article>
+      <article>
+        <a href="media/gajahwong.jpg" target="_blank" rel="noopener"><img src="media/gajahwong.jpg" alt="Aksi Bersih Sungai Gajah Wong" loading="lazy"></a>
+        <p class="meta">23 Oktober 2026</p>
+        <h3>Aksi Bersih Sungai Gajah Wong</h3>
+        <p>Living Lab Sungai di Yogyakarta. Sungai bersih adalah tanggung jawab bersama: Sungai Bersih, DAS Lestari, Jogja Istimewa.</p>
+      </article>
+      <article>
+        <a href="media/seminar.jpg" target="_blank" rel="noopener"><img src="media/seminar.jpg" alt="Poster Seminar Nasional Forum DAS DIY Tahun 2026" loading="lazy"></a>
+        <p class="meta">5 November 2026</p>
+        <h3>Seminar Nasional Forum DAS DIY</h3>
+        <p>Pengelolaan DAS berkelanjutan untuk mitigasi dan adaptasi perubahan iklim serta mendukung ketahanan air, pangan, dan energi.</p>
+        <p class="det">08.00 sampai 13.00 WIB. Hotel Grand Rohan Yogyakarta (khusus undangan), serta daring lewat Zoom dan YouTube. Peserta mendapat e-sertifikat.</p>
+      </article>
+    </div>
+    <h3 class="sub">Dokumentasi FGD</h3>
+    <div class="docs">
+      <a href="media/fgd-dok1.jpg" target="_blank" rel="noopener"><img src="media/fgd-dok1.jpg" alt="Dokumentasi FGD: narasumber dan ruang pertemuan" loading="lazy"></a>
+      <a href="media/fgd-dok2.jpg" target="_blank" rel="noopener"><img src="media/fgd-dok2.jpg" alt="Dokumentasi FGD: peserta dan narasumber" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="vids" id="video">
+  <div class="wrap">
+    <h2 class="sec-h">Video<br>kegiatan</h2>
+    <div class="vgrid">
+      <figure>
+        <video controls playsinline preload="metadata" poster="media/p1.jpg"><source src="media/v1.mp4" type="video/mp4"></video>
+        <figcaption><b>Diskusi dengan Yayasan JAVLEC dan Danone Indonesia</b>FKPDAS DIY membahas skema Pembayaran Jasa Lingkungan Hidup (PJLH).</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="metadata" poster="media/p2.jpg"><source src="media/v2.mp4" type="video/mp4"></video>
+        <figcaption><b>Koordinasi program Sub DAS Gajah Wong</b>Inisiasi forum multipihak IWRM (Integrated Water Resources Management).</figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline preload="metadata" poster="media/p3.jpg"><source src="media/v3.mp4" type="video/mp4"></video>
+        <figcaption><b>Seminar Nasional Forum DAS DIY 2026</b>Dokumentasi sambutan, keynote, dan sesi moderator.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="mengapa">
+  <div class="wrap">
+    <div>
+      <h2>Mengapa<br>Hexahelix</h2>
+      <div class="chips" aria-label="Unsur pemangku kepentingan"><span>Pemerintah</span><span>Akademisi</span><span>Pelaku usaha</span><span>Komunitas</span><span>Media</span><span>Mitra lain</span></div>
+      <p style="font-size:.9rem;margin-top:.9rem;color:var(--muted)">Enam unsur ini perlu disesuaikan dengan buku program resmi.</p>
+    </div>
+    <ul>
+      <li><div><b>Koordinasi para pihak</b><span>Menyelaraskan rencana dan kegiatan lintas instansi dan wilayah.</span></div></li>
+      <li><div><b>Masukan kebijakan</b><span>Mengkaji kebijakan dan dampak kegiatan sebagai bahan keputusan.</span></div></li>
+      <li><div><b>Pemberdayaan masyarakat</b><span>Mendorong peran warga dan komunitas di sepanjang sungai.</span></div></li>
+      <li><div><b>Konservasi hulu ke hilir</b><span>Menjaga lahan, air, dan budaya di seluruh alur sungai.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="q">
+  <div class="wrap">
+    <h2 class="sec-h" style="margin-bottom:2.5rem">Trilogi<br>filosofi</h2>
+    <div class="grid">
+      <div class="box"><img src="media/fil1.jpg" alt="Aliran Sungai Gajah Wong dan peserta aksi bersih" loading="lazy"><div class="in"><p>Memahami asal dan tujuan segala yang ada, termasuk air yang mengalir dari hulu ke hilir.</p><div><b>Sangkan Paraning Dumadi</b><small>Trilogi filosofi Yogyakarta</small></div></div></div>
+      <div class="box"><img src="media/fil2.jpg" alt="Tiga pembicara dalam diskusi kelompok terarah FKPDAS DIY" loading="lazy"><div class="in"><p>Menyatukan manusia, alam, dan Sang Pencipta dalam satu tanggung jawab menjaga kehidupan.</p><div><b>Manunggaling Kawula Gusti</b><small>Trilogi filosofi Yogyakarta</small></div></div></div>
+      <div class="box"><img src="media/fil3.jpg" alt="Narasumber kunci Seminar Nasional Forum DAS DIY 2026" loading="lazy"><div class="in"><p>Mempercantik dan menjaga keselarasan dunia, roh pengelolaan sumber daya alam di DIY.</p><div><b>Hamemayu Hayuning Bawana</b><small>Trilogi filosofi Yogyakarta</small></div></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="kontak">
+  <div class="wrap">
+    <div class="row1">
+      <h2>Hubungi<br>FKPDAS DIY</h2>
+      <div class="info">
+        <p>Alamat sekretariat:<br><a href="https://maps.google.com/?q=Jl.+Argolubang+No.+19,+Baciro,+Kec.+Gondokusuman,+Kota+Yogyakarta,+Daerah+Istimewa+Yogyakarta+55225" target="_blank" rel="noopener noreferrer">Jl. Argolubang No. 19, Baciro, Kec. Gondokusuman, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55225</a></p>
+        <p>Email: <a href="mailto:fkpdasdiy2026@gmail.com">fkpdasdiy2026@gmail.com</a><br>Telp: <a href="tel:+628112632867">+62 811 2632 867</a>, <a href="tel:+628175473777">+62 817 5473 777</a></p>
+        <p>Ketua FKPDAS DIY:<br>Dr. Masrur Alatas, ST., M.Eng</p>
+      </div>
+      <div class="soc">
+        <a href="https://www.instagram.com/fkpdas.diy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @fkpdas.diy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E9EEDD" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#E9EEDD" stroke="none"/></svg>
+          <span>@fkpdas.diy</span>
+        </a>
+      </div>
+    </div>
+    <div class="row2">
+      <a class="brand" href="#atas"><img src="logo.png" alt="" width="54" height="70"><span>FKPDAS DIY</span></a>
+      <ul><li><a href="#atas">Beranda</a></li><li><a href="#sungai">Sungai</a></li><li><a href="#mengapa">Tentang</a></li><li><a href="#kontak">Kontak</a></li></ul>
+    </div>
+    <p class="copy">© 2026 FKPDAS DIY. Forum Koordinasi Pengelolaan DAS Daerah Istimewa Yogyakarta.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var m=document.getElementById('fmsg');
+  m.innerHTML='Formulir ini belum terhubung ke email forum. Silakan hubungi lewat <a href="https://www.instagram.com/fkpdas.diy/" target="_blank" rel="noopener noreferrer">Instagram @fkpdas.diy</a> atau <a href="mailto:fkpdasdiy2026@gmail.com">fkpdasdiy2026@gmail.com</a>.';
+});
+</script>
+</body>
+</html>
