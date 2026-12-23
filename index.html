@@ -11,35 +11,54 @@
 body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
-/* Layout: sage header + giant headline + wide image, lime contact-form panel, big-type accordion list, lime list section, outlined quote boxes, dark footer. */
+/* Layout: Boxed Layout / Centered Container dengan mempertahankan desain asli (sage header + giant headline + wide image, lime contact-form panel, big-type accordion list, lime list section, outlined quote boxes, dark footer). */
 :root{
   --sage:#D0D9CD; --cream:#E9EEDD; --lime:#CDEF7F; --ink:#11200C; --green:#21AA51; --white:#FEFFFB; --muted:#3b4a35;
+  --outer-bg:#BFC9BB;
+  --box-max:1180px;
   --display:"Alfabet","Archivo",Helvetica,"Helvetica Neue",Arial,sans-serif;
   --body:Helvetica,"Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--cream);color:var(--ink);font:400 1.125rem/1.35 var(--body)}
+html{
+  scroll-behavior:smooth;
+  background:var(--outer-bg);
+}
+body{
+  max-width:var(--box-max);
+  margin:0 auto;
+  background:var(--cream);
+  color:var(--ink);
+  font:400 1.125rem/1.35 var(--body);
+  box-shadow:0 24px 64px rgba(17,32,12,.16),0 0 0 1px rgba(17,32,12,.08);
+  position:relative;
+  overflow-x:clip;
+}
+@media (min-width:960px){
+  html{padding:1.5rem 1.25rem}
+  body{border-radius:14px}
+  header.nav{border-top-left-radius:14px;border-top-right-radius:14px}
+  footer{border-bottom-left-radius:14px;border-bottom-right-radius:14px}
+}
+main[id],section[id],footer[id]{scroll-margin-top:6.5rem}
 h1,h2,h3{font-family:var(--display);font-weight:800;font-stretch:108%;letter-spacing:-.045em;line-height:.94;margin:0}
 p{margin:0}a{color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px}
-.wrap{max-width:92rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px),2vw);padding-right:max(16px,env(safe-area-inset-right,0px),2vw)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sage)}
+.wrap{max-width:100%;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px),clamp(1.25rem,3.5vw,3.25rem));padding-right:max(16px,env(safe-area-inset-right,0px),clamp(1.25rem,3.5vw,3.25rem))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;max-width:var(--box-max);margin:0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sage)}
 header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sage)}
 .nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding-block:1.2rem}
 .brand{display:inline-flex;flex-direction:column;align-items:center;justify-self:start;gap:.35rem;text-decoration:none;font:800 1.15rem/1 var(--display);letter-spacing:-.03em;text-align:center}
 .brand img{height:3.6rem;width:auto;flex:none}
 .brand span{display:block;width:100%;text-align:center}
-footer .brand img{background:var(--cream);padding:.35rem;border-radius:.4rem;height:4.6rem}
-footer .brand span{font-size:.95rem;letter-spacing:.04em}
 .nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
 .nav ul a{text-decoration:none}.nav ul a:hover{text-decoration:underline}
 .pill{display:inline-block;background:var(--ink);color:var(--cream);border-radius:3rem;padding:1rem 2.2rem;font:500 1.05rem var(--body);letter-spacing:.02em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer}
 .nav .pill{justify-self:end}
 .hero{background:var(--sage);padding-block:2rem 3rem}
 .hero .top{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
-.hero h1{font-size:clamp(3.4rem,13vw,10.5rem);line-height:.88}
+.hero h1{font-size:clamp(3rem,9.2vw,7.4rem);line-height:.88}
 .hero .side{max-width:22rem;font-size:1.05rem;padding-bottom:1rem}
 .hero .img{margin-top:2.5rem;aspect-ratio:2/1;overflow:hidden;position:relative;background:var(--cream)}
 .hero .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
@@ -47,7 +66,7 @@ footer .brand span{font-size:.95rem;letter-spacing:.04em}
 .call{background:var(--sage);padding-block:2rem 4rem}
 .call .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem;align-items:start}
 .call .wrap>*{min-width:0}
-.call h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+.call h2{font-size:clamp(2.4rem,5vw,4.2rem)}
 .call p.t{margin-top:2rem;max-width:26rem}
 form.lime{background:var(--lime);padding:2.2rem 2.4rem;display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 2.4rem}
 form.lime label{display:block;font-size:1.05rem}
@@ -59,7 +78,7 @@ form.lime .act{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
 .list{background:var(--cream);padding-block:5rem 3rem}
 .list details{border-bottom:1px solid var(--ink)}
 .list details:last-of-type{border-bottom:0}
-.list summary{list-style:none;cursor:pointer;font:800 clamp(2.2rem,5.4vw,4.4rem)/1.05 var(--display);font-stretch:108%;letter-spacing:-.045em;padding-block:.9rem .7rem}
+.list summary{list-style:none;cursor:pointer;font:800 clamp(2.1rem,4.6vw,4rem)/1.05 var(--display);font-stretch:108%;letter-spacing:-.045em;padding-block:.9rem .7rem}
 .list summary::-webkit-details-marker{display:none}
 .list summary:hover{color:var(--green)}
 .list .body{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-bottom:1.6rem}
@@ -67,21 +86,21 @@ form.lime .act{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
 .list .body .n{font-size:.95rem;color:var(--muted)}
 .thumbs{display:flex;justify-content:space-between;gap:1rem;margin-top:5rem}
 .thumbs .r{display:flex;gap:1.6rem}
-.thumb{width:clamp(4.5rem,10vw,9rem);aspect-ratio:1;position:relative;overflow:hidden}
+.thumb{width:clamp(4.5rem,9vw,8.5rem);aspect-ratio:1;position:relative;overflow:hidden}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .why{background:var(--lime);padding-block:1.2rem 6rem}
 .why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;min-height:26rem}
 .why .wrap>*{min-width:0}
-.why h2{font-size:clamp(2.6rem,6vw,4.6rem);align-self:start}
+.why h2{font-size:clamp(2.4rem,5vw,4.2rem);align-self:start}
 .why ul{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
 .why li{display:grid;grid-template-columns:1.6rem 1fr;align-items:baseline}
 .why li::before{content:"";width:.5rem;height:2px;background:var(--ink);align-self:center}
-.why li b{font:800 clamp(1.4rem,2.6vw,2rem)/1.1 var(--display);letter-spacing:-.035em;display:block}
+.why li b{font:800 clamp(1.35rem,2.4vw,1.9rem)/1.1 var(--display);letter-spacing:-.035em;display:block}
 .why li span{display:block;font-size:1rem;margin-top:.2rem;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
 .chips span{border:1px solid var(--ink);border-radius:3rem;padding:.3rem .9rem;font-size:.95rem}
 .q{background:var(--cream);padding-block:5rem 3rem}
-.q .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:2rem;align-items:stretch}
+.q .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:2rem;align-items:stretch}
 .q .grid>*{min-width:0}
 .box{border:1px solid var(--ink);display:flex;flex-direction:column}
 .box img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--ink)}
@@ -91,46 +110,54 @@ form.lime .act{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
 .box small{display:block;font-size:1.05rem}
 .q .pic{position:relative;overflow:hidden;aspect-ratio:1/1.05}
 .q .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-footer{background:var(--ink);color:var(--cream);padding-block:2.2rem 1.6rem}
-footer .row1{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2rem}
-footer .row1>*{min-width:0}
-footer h2{font-size:clamp(2.6rem,6vw,4.6rem)}
-footer .soc{display:flex;gap:1.2rem}
-footer .soc a{display:inline-flex;align-items:center;gap:.75rem;text-decoration:none;align-self:flex-start}
-footer .soc a:hover span{text-decoration:underline}
-footer .soc svg{width:2.2rem;height:2.2rem;flex:none}
-footer .info p+p{margin-top:2.2rem}
-footer .info a{text-decoration:underline}
-footer .row2{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:2rem;margin-top:9rem;align-items:end}
-footer .row2>*{min-width:0}
-footer .brand{color:var(--cream)}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
-footer .copy{margin-top:3rem;font-size:.95rem}
+footer{background:#103826;color:#d1fae5;padding-block:3.25rem 2rem;font-size:.95rem;line-height:1.55}
+footer a{text-decoration:none;transition:color .18s ease,background-color .18s ease}
+footer a:hover{color:#ffffff}
+.ft-grid{display:grid;grid-template-columns:5fr 3fr 4fr;gap:2.5rem;padding-bottom:2.25rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.ft-grid>*{min-width:0}
+.ft-brand-row{display:flex;align-items:center;gap:.9rem}
+.ft-logo-box{background:#ffffff;border-radius:12px;padding:6px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.ft-logo-box img{width:40px;height:40px;object-fit:contain;display:block}
+.ft-brand-title{display:block;font:800 1.05rem/1.2 var(--display);color:#ffffff;letter-spacing:-.01em}
+.ft-brand-sub{display:block;font-size:.82rem;color:#86efac;opacity:.85;margin-top:.15rem}
+.ft-ketua{margin-top:1.15rem;font-size:.86rem;color:#bbf7d0}
+.ft-ketua strong{color:#ffffff;font-weight:700}
+.ft-ig{margin-top:1.1rem;display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);color:#ffffff;font-size:.85rem;font-weight:600;padding:.55rem .95rem;border-radius:9px}
+.ft-ig:hover{background:rgba(255,255,255,.18)}
+.ft-ig svg,.ft-ic{width:1rem;height:1rem;flex:none}
+.ft-ic{color:#6ee7b7;margin-top:.2rem}
+.ft-heading{font:700 .78rem/1.2 var(--body);text-transform:uppercase;letter-spacing:.12em;color:#fcd34d;margin:0 0 1rem}
+.ft-nav{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;font-size:.95rem;color:#d1fae5}
+.ft-contact{display:grid;gap:.85rem;font-size:.92rem;color:#d1fae5}
+.ft-contact-item{display:flex;align-items:flex-start;gap:.65rem}
+.ft-phones{display:grid;gap:.35rem}
+.ft-bottom{padding-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;font-size:.84rem;color:#86efac;opacity:.85}
+.ft-top{display:inline-flex;align-items:center;gap:.35rem;color:#a7f3d0}
+.ft-top:hover{color:#ffffff}
 @media (max-width:900px){
   .nav .wrap{grid-template-columns:1fr;gap:.9rem}
   .nav ul{gap:1.2rem;flex-wrap:wrap}
   .nav .pill{justify-self:start}
   .hero .top{flex-direction:column;align-items:flex-start}
   .hero .img{aspect-ratio:4/3}
-  .call .wrap,.why .wrap,.list .body,footer .row1,footer .row2{grid-template-columns:1fr}
+  .call .wrap,.why .wrap,.list .body,.ft-grid{grid-template-columns:1fr}
   form.lime{grid-template-columns:1fr;padding:1.6rem}
-  footer .row2{margin-top:3rem}
 }
 @media (max-width:540px){.thumbs .r{gap:.6rem}.pill{padding:.8rem 1.4rem;font-size:.9rem}}
 .news{background:var(--cream);padding-block:5rem 4rem}
-.sec-h{font-size:clamp(2.6rem,6vw,4.6rem)}
-.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(21rem,100%),1fr));gap:2rem;margin-top:2.5rem;align-items:start}
+.sec-h{font-size:clamp(2.4rem,5vw,4.2rem)}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:2rem;margin-top:2.5rem;align-items:start}
 .cards3>*{min-width:0}
 .cards3 img{width:100%;height:auto;display:block}
 .news .meta{font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin-top:1rem}
-.news h3{font-size:clamp(1.6rem,3vw,2.2rem);margin-top:.4rem}
+.news h3{font-size:clamp(1.5rem,2.6vw,2rem);margin-top:.4rem}
 .news article p:not(.meta){margin-top:.7rem}
 .news .det{font-size:.95rem;color:var(--muted)}
-.news .sub{font-size:clamp(1.8rem,4vw,2.8rem);margin-top:4rem}
-.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:1.5rem;margin-top:1.8rem}
+.news .sub{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-top:4rem}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:1.5rem;margin-top:1.8rem}
 .docs img{width:100%;height:auto;display:block}
 .vids{background:var(--sage);padding-block:5rem}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem;margin-top:2.5rem;align-items:start}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:2rem;margin-top:2.5rem;align-items:start}
 .vgrid>*{min-width:0}
 .vgrid figure{margin:0}
 .vgrid video{width:100%;aspect-ratio:9/16;background:var(--ink);display:block;object-fit:cover}
@@ -304,25 +331,65 @@ footer .copy{margin-top:3rem;font-size:.95rem}
 
 <footer id="kontak">
   <div class="wrap">
-    <div class="row1">
-      <h2>Hubungi<br>FKPDAS DIY</h2>
-      <div class="info">
-        <p>Alamat sekretariat:<br><a href="https://maps.google.com/?q=Jl.+Argolubang+No.+19,+Baciro,+Kec.+Gondokusuman,+Kota+Yogyakarta,+Daerah+Istimewa+Yogyakarta+55225" target="_blank" rel="noopener noreferrer">Jl. Argolubang No. 19, Baciro, Kec. Gondokusuman, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55225</a></p>
-        <p>Email: <a href="mailto:fkpdasdiy2026@gmail.com">fkpdasdiy2026@gmail.com</a><br>Telp: <a href="tel:+628112632867">+62 811 2632 867</a>, <a href="tel:+628175473777">+62 817 5473 777</a></p>
-        <p>Ketua FKPDAS DIY:<br>Dr. Masrur Alatas, ST., M.Eng</p>
-      </div>
-      <div class="soc">
-        <a href="https://www.instagram.com/fkpdas.diy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @fkpdas.diy">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#E9EEDD" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#E9EEDD" stroke="none"/></svg>
+    <div class="ft-grid">
+      <div>
+        <div class="ft-brand-row">
+          <div class="ft-logo-box">
+            <img src="logo.png" alt="Logo FKPDAS DIY" width="40" height="40">
+          </div>
+          <div>
+            <span class="ft-brand-title">FKPDAS DIY</span>
+            <span class="ft-brand-sub">Forum Koordinasi Pengelolaan DAS DIY</span>
+          </div>
+        </div>
+        <p class="ft-ketua">Ketua FKPDAS DIY: <strong>Dr. Masrur Alatas, ST., M.Eng.</strong></p>
+        <a class="ft-ig" href="https://www.instagram.com/fkpdas.diy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @fkpdas.diy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
           <span>@fkpdas.diy</span>
         </a>
       </div>
+
+      <div>
+        <h3 class="ft-heading">Navigasi</h3>
+        <ul class="ft-nav">
+          <li><a href="#atas">Beranda</a></li>
+          <li><a href="#sungai">Sungai (DAS)</a></li>
+          <li><a href="#kegiatan">Kegiatan 2026</a></li>
+          <li><a href="#video">Video Kegiatan</a></li>
+          <li><a href="#mengapa">Tentang Hexahelix</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="ft-heading">Sekretariat</h3>
+        <div class="ft-contact">
+          <a class="ft-contact-item" href="https://maps.google.com/?q=Jl.+Argolubang+No.+19,+Baciro,+Kec.+Gondokusuman,+Kota+Yogyakarta,+Daerah+Istimewa+Yogyakarta+55225" target="_blank" rel="noopener noreferrer">
+            <svg class="ft-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Jl. Argolubang No. 19, Baciro, Kec. Gondokusuman, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55225</span>
+          </a>
+          <a class="ft-contact-item" href="mailto:fkpdasdiy2026@gmail.com">
+            <svg class="ft-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>fkpdasdiy2026@gmail.com</span>
+          </a>
+          <div class="ft-contact-item">
+            <svg class="ft-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div class="ft-phones">
+              <a href="tel:+628112632867">+62 811 2632 867</a>
+              <a href="tel:+628175473777">+62 817 5473 777</a>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="row2">
-      <a class="brand" href="#atas"><img src="logo.png" alt="" width="54" height="70"><span>FKPDAS DIY</span></a>
-      <ul><li><a href="#atas">Beranda</a></li><li><a href="#sungai">Sungai</a></li><li><a href="#mengapa">Tentang</a></li><li><a href="#kontak">Kontak</a></li></ul>
+
+    <div class="ft-bottom">
+      <p>© 2026 FKPDAS DIY. Forum Koordinasi Pengelolaan DAS Daerah Istimewa Yogyakarta.</p>
+      <a class="ft-top" href="#atas">
+        <span>Kembali ke atas</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/><path d="M12 9v12"/></svg>
+      </a>
     </div>
-    <p class="copy">© 2026 FKPDAS DIY. Forum Koordinasi Pengelolaan DAS Daerah Istimewa Yogyakarta.</p>
   </div>
 </footer>
 
